@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { server } from "../index.js";
-import { client } from "../index.js";
+import { server } from "../context.js";
+import { client } from "../context.js";
 import { READ_ONLY, DESTRUCTIVE, NON_IDEMPOTENT_WRITE } from "../utils/annotations.js";
 import { isToolError } from "../utils/errors.js";
 import type { WikiPage, WikiPageSummary } from "../types.js";

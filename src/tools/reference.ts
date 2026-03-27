@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { server } from "../index.js";
-import { client } from "../index.js";
+import { server } from "../context.js";
+import { client } from "../context.js";
 import { READ_ONLY } from "../utils/annotations.js";
 import { paginationParams, paginatedResponse } from "../utils/pagination.js";
 import { isToolError } from "../utils/errors.js";
