@@ -1,11 +1,11 @@
 {
-  "name": "redmine-mcp-server",
+  "name": "redmine-pm-mcp",
   "version": "0.1.0",
   "description": "MCP server exposing all Redmine REST API endpoints as AI-assistant tools",
   "type": "module",
   "main": "./dist/index.js",
   "bin": {
-    "redmine-mcp-server": "./dist/index.js"
+    "redmine-pm-mcp": "./dist/index.js"
   },
   "files": [
     "dist"
@@ -29,9 +29,9 @@
   "author": "drahmatdev",
   "repository": {
     "type": "git",
-    "url": "https://github.com/drahmatdev/redmine-mcp-server.git"
+    "url": "https://github.com/drahmatdev/redmine-pm-mcp.git"
   },
-  "homepage": "https://github.com/drahmatdev/redmine-mcp-server#readme",
+  "homepage": "https://github.com/drahmatdev/redmine-pm-mcp#readme",
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.9.0",

@@ -1,8 +1,8 @@
-# redmine-mcp-server
+# redmine-pm-mcp
 
 An MCP (Model Context Protocol) server that exposes all Redmine REST API endpoints as AI-assistant tools. Use it with VS Code Copilot, Claude Code, Cursor, or any MCP-compatible client to manage issues, projects, time entries, wiki pages, and more — all from natural language.
 
-[![npm version](https://badge.fury.io/js/redmine-mcp-server.svg)](https://www.npmjs.com/package/redmine-mcp-server)
+[![npm version](https://badge.fury.io/js/redmine-pm-mcp.svg)](https://www.npmjs.com/package/redmine-pm-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ## Prerequisites
@@ -54,7 +54,7 @@ Add to your `.gitignore`:
       "redmine": {
         "type": "stdio",
         "command": "npx",
-        "args": ["-y", "redmine-mcp-server"],
+        "args": ["-y", "redmine-pm-mcp"],
         "env": {
           "REDMINE_URL": "${env:REDMINE_URL}",
           "REDMINE_API_KEY": "${env:REDMINE_API_KEY}"
@@ -82,7 +82,7 @@ echo 'dotenv' >> .envrc && direnv allow
 # Add via CLI
 claude mcp add redmine \
   --command "npx" \
-  --args "-y,redmine-mcp-server" \
+  --args "-y,redmine-pm-mcp" \
   --env REDMINE_URL="$REDMINE_URL" \
   --env REDMINE_API_KEY="$REDMINE_API_KEY"
 ```
@@ -94,7 +94,7 @@ Or add manually to `~/.claude/mcp.json`:
   "mcpServers": {
     "redmine": {
       "command": "npx",
-      "args": ["-y", "redmine-mcp-server"],
+      "args": ["-y", "redmine-pm-mcp"],
       "env": {
         "REDMINE_URL": "${REDMINE_URL}",
         "REDMINE_API_KEY": "${REDMINE_API_KEY}"
@@ -113,7 +113,7 @@ Create or edit `.cursor/mcp.json` in your project root:
   "mcpServers": {
     "redmine": {
       "command": "npx",
-      "args": ["-y", "redmine-mcp-server"],
+      "args": ["-y", "redmine-pm-mcp"],
       "env": {
         "REDMINE_URL": "${env:REDMINE_URL}",
         "REDMINE_API_KEY": "${env:REDMINE_API_KEY}"
@@ -321,7 +321,7 @@ Run the MCP server as a container — no local Node.js installation required.
 ### Build the image
 
 ```bash
-docker build -t redmine-mcp-server .
+docker build -t redmine-pm-mcp .
 ```
 
 The image builds natively on both Apple Silicon (arm64) and x86_64 (amd64) — no `--platform` flag needed.
@@ -332,7 +332,7 @@ The image builds natively on both Apple Silicon (arm64) and x86_64 (amd64) — n
 docker run --rm -i \
   -e REDMINE_URL=https://your-redmine.example.com \
   -e REDMINE_API_KEY=your_api_key_here \
-  redmine-mcp-server
+  redmine-pm-mcp
 ```
 
 > The `-i` flag keeps stdin open, which is required for MCP stdio transport.
