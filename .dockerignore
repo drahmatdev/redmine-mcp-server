@@ -1,0 +1,20 @@
+# Dependencies and build outputs — rebuilt inside Docker
+node_modules/
+dist/
+
+# Secrets — must never enter build context
+.env
+.env.*
+
+# Development and planning files — not needed in image
+specs/
+.specify/
+tests/
+src/
+
+# Version control
+.git/
+.github/
+
+# Documentation (optional — reduces build context size)
+*.md

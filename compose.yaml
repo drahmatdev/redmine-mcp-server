@@ -1,0 +1,6 @@
+services:
+  redmine-mcp:
+    build: .
+    stdin_open: true
+    env_file:
+      - .env

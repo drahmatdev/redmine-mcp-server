@@ -1,0 +1,54 @@
+{
+  "name": "redmine-mcp-server",
+  "version": "0.1.0",
+  "description": "MCP server exposing all Redmine REST API endpoints as AI-assistant tools",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "redmine-mcp-server": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "start": "node dist/index.js",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "redmine",
+    "model-context-protocol",
+    "ai",
+    "tools"
+  ],
+  "author": "drahmatdev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/drahmatdev/redmine-mcp-server.git"
+  },
+  "homepage": "https://github.com/drahmatdev/redmine-mcp-server#readme",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.9.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "@types/node": "^20.17.0",
+    "@typescript-eslint/eslint-plugin": "^8.29.0",
+    "@typescript-eslint/parser": "^8.29.0",
+    "eslint": "^9.20.0",
+    "globals": "^15.15.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
